@@ -55,8 +55,8 @@ class _LoginScreenState extends State<LoginScreen> {
     } else {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Invalid credentials'),
+          SnackBar(
+            content: Text(authProvider.errorMessage ?? 'Login failed'),
             backgroundColor: AppColors.error,
           ),
         );
@@ -76,7 +76,6 @@ class _LoginScreenState extends State<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 16),
-                // Back button
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: Container(
@@ -94,7 +93,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                // Logo centered
                 Center(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -135,7 +133,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 40),
-                // Title
                 const Text(
                   'Log In',
                   style: TextStyle(
@@ -155,7 +152,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 32),
-                // Email field
                 const Text(
                   'Email',
                   style: TextStyle(
@@ -207,7 +203,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                // Password field
                 const Text(
                   'Password',
                   style: TextStyle(
@@ -273,13 +268,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                // Forgot password
                 Align(
                   alignment: Alignment.centerRight,
                   child: GestureDetector(
-                    onTap: () {
-                      // Handle forgot password
-                    },
+                    onTap: () {},
                     child: const Text(
                       'Forgot Password?',
                       style: TextStyle(
@@ -291,7 +283,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 32),
-                // Login button
                 GestureDetector(
                   onTap: _isLoading ? null : _handleLogin,
                   child: Container(
@@ -319,7 +310,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         height: 24,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.5,
-                          valueColor: AlwaysStoppedAnimation<Color>(
+                          valueColor: AlwaysStoppedAnimation(
                             AppColors.white,
                           ),
                         ),
@@ -336,7 +327,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                // Sign up link
                 Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,

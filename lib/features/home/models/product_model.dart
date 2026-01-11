@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class Product {
   final String id;
   final String name;
@@ -22,6 +24,29 @@ class Product {
     required this.availableStock,
     required this.deliveryDate,
   });
+
+  /// Firestore -> Product
+  factory Product.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final data = doc.data() ?? {};
+
+    double toDouble(dynamic v) =>
+        v is int ? v.toDouble() : (v as num?)?.toDouble() ?? 0.0;
+
+    int toInt(dynamic v) => (v as num?)?.toInt() ?? 0;
+
+    return Product(
+      id: doc.id,
+      name: (data['name'] ?? '') as String,
+      description: (data['description'] ?? '') as String,
+      price: toDouble(data['price']),
+      imageUrl: (data['imageUrl'] ?? '') as String,
+      rating: toDouble(data['rating']),
+      reviewCount: toInt(data['reviewCount']),
+      satisfiedPercentage: toInt(data['satisfiedPercentage']),
+      availableStock: toInt(data['availableStock']),
+      deliveryDate: (data['deliveryDate'] ?? '') as String,
+    );
+  }
 
   Product copyWith({
     String? id,
@@ -49,9 +74,9 @@ class Product {
     );
   }
 
-  // Helper getters for compatibility
+  // Helper getters for compatibility (kept from your original model)
   double get originalPrice => price * 1.2; // Assuming 20% discount
   int get discountPercentage => 20;
-  String get category => 'Electronics'; // Default category
-  bool get isFlashSale => true; // Default flash sale
+  String get category => 'Electronics';
+  bool get isFlashSale => true;
 }

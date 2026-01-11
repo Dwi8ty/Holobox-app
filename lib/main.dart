@@ -3,6 +3,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
 
+
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
 import 'features/home/providers/home_provider.dart';
 import 'features/home/providers/notification_provider.dart';
 import 'features/home/providers/catalog_provider.dart';
@@ -17,24 +21,31 @@ import 'features/home/screens/favorites_screen.dart';
 import 'features/home/screens/product_detail_screen.dart';
 import 'features/home/widgets/product_grid_item.dart';
 import 'features/home/models/product_model.dart';
+
 import 'features/profile/screens/orders_screen.dart';
 import 'features/profile/screens/account_settings_screen.dart';
 import 'features/profile/screens/addresses_screen.dart';
 import 'features/profile/screens/payment_methods_screen.dart';
 import 'features/profile/screens/settings_screen.dart';
 import 'features/profile/screens/help_support_screen.dart';
-import 'core/theme/app_colors.dart';
 
+import 'core/theme/app_colors.dart';
 import 'features/auth/screens/auth_wrapper.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.dark,
     ),
   );
+
   runApp(const MyApp());
 }
 

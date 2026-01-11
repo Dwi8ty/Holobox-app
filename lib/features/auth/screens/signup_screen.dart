@@ -60,8 +60,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     } else {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Sign up failed'),
+          SnackBar(
+            content: Text(authProvider.errorMessage ?? 'Sign up failed'),
             backgroundColor: AppColors.error,
           ),
         );
@@ -81,7 +81,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 16),
-                // Back button
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: Container(
@@ -99,7 +98,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                // Logo centered
                 Center(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -140,7 +138,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
                 const SizedBox(height: 40),
-                // Title
                 const Text(
                   'Sign Up',
                   style: TextStyle(
@@ -160,7 +157,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
                 const SizedBox(height: 32),
-                // Full Name field
                 const Text(
                   'Full Name',
                   style: TextStyle(
@@ -211,7 +207,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                // Email field
                 const Text(
                   'Email',
                   style: TextStyle(
@@ -263,7 +258,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                // Password field
                 const Text(
                   'Password',
                   style: TextStyle(
@@ -329,7 +323,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
                 const SizedBox(height: 32),
-                // Sign Up button
                 GestureDetector(
                   onTap: _isLoading ? null : _handleSignUp,
                   child: Container(
@@ -357,7 +350,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         height: 24,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.5,
-                          valueColor: AlwaysStoppedAnimation<Color>(
+                          valueColor: AlwaysStoppedAnimation(
                             AppColors.white,
                           ),
                         ),
@@ -374,7 +367,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                // Login link
                 Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
