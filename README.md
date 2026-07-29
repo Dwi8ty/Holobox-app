@@ -1,19 +1,63 @@
-# Holobox 
+# 🛒 Holobox - E-commerce Mobile App
 
-Holobox is a modern e‑commerce mobile application built with Flutter, featuring a clean product catalog, favorites, cart, notifications, and profile experience, all styled with a custom design system and SF Pro Display typography.
+A modern, feature-rich e-commerce mobile application built with **Flutter** and **Firebase**, offering a seamless shopping experience for both iOS and Android platforms.
 
-## Features
+![Flutter](https://img.shields.io/badge/Flutter-3.10+-blue?logo=flutter)
+![Dart](https://img.shields.io/badge/Dart-3.0+-blue?logo=dart)
+![Firebase](https://img.shields.io/badge/Firebase-Enabled-orange?logo=firebase)
+![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-blue)
 
-- Rich product catalog with grid layout, categories, flash sales, and search for quick discovery.​
+## ✨ Features
 
-- Detailed product pages with imagery, price, description, and add‑to‑cart actions.
+### 🔐 Authentication & User Management
+- Email/Password authentication with Firebase Auth
+- Secure login and signup flows
+- Auth wrapper for protected routes
+- Onboarding screens for new users
 
-- Shopping cart with quantity updates, item removal, and total price calculation.
+### 🛍️ Shopping Experience
+- **Home Screen** with featured products and flash sales
+- **Catalog Screen** with category-wise product browsing
+- **Product Detail Screen** with comprehensive product information
+- **Search functionality** for quick product discovery
+- **Flash Sales** with time-limited offers
 
-- Favorites and recently viewed sections powered by Provider for reactive state management.
+### 🛒 Cart & Checkout
+- Real-time cart management with Provider
+- Add/remove items with quantity controls
+- Secure QR code payment integration
+- Payment confirmation with order tracking
 
-- Notifications center for promotions and order‑related updates.
+### ❤️ Wishlist & Favorites
+- Save favorite products for later
+- Quick access to saved items
+- Easy removal from favorites
 
-- Bottom navigation for fast access to Home, Catalog, Favorites, Cart, and Profile screens.
+### 📦 Order Management
+- Real-time order history from Firestore
+- Current, completed, and all orders tabs
+- Order status tracking (Processing, Shipped, Delivered)
+- Detailed order information with items list
+- Cancel order functionality
 
-- Centralized theming via AppTheme and AppColors, using SF Pro Display fonts and a shared custom app bar.​
+### 👤 Profile & Account
+- User profile management
+- Edit account settings (name, phone)
+- Profile photo upload to Firebase Storage
+- Change password functionality
+- Order history with filters
+- Manage addresses and payment methods
+- App settings and notifications
+- Help & support section
+
+### 🔔 Notifications
+- Real-time order status updates
+- Push notifications for important events
+- In-app notification center
+
+## 🏗️ Architecture
+
+- **State Management**: Provider with ChangeNotifier
+- **Backend**: Firebase (Auth, Firestore, Storage)
+- **Architecture**: Feature-based modular structure
+- **UI**: Material Design 3 with custom theming
